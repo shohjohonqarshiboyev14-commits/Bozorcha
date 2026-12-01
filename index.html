@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bozorcha</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 75px; }
+  
+  /* Header */
+  header { background: var(--primary); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  header h1 { font-size: 18px; font-weight: 700; }
+  .badge-role { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px; font-size: 12px; }
+
+  /* Containers & Screens */
+  .container { padding: 14px; max-width: 600px; margin: 0 auto; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* Cards & Forms */
+  .card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid var(--border); }
+  .input-group { margin-bottom: 12px; }
+  .input-group label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; font-weight: 500; }
+  input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; outline: none; background: #fff; }
+  input:focus, textarea:focus { border-color: var(--primary); }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 11px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s; gap: 6px; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:active { background: var(--primary-dark); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-sm { padding: 6px 10px; font-size: 13px; width: auto; }
+  .btn:disabled { background: #9ca3af; cursor: not-allowed; }
+
+  /* Product Grid */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .prod-card { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column; }
+  .prod-img { width: 100%; height: 130px; object-fit: cover; background: #e5e7eb; }
+  .prod-body { padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .prod-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; line-height: 1.3; }
+  .prod-price { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .prod-stock { font-size: 12px; margin-bottom: 8px; }
+  .in-stock { color: var(--success); font-weight: 500; }
+  .out-stock { color: var(--danger); font-weight: 500; }
+
+  /* Status Badges */
+  .status { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .st-yangi { background: #dbeafe; color: #1e40af; }
+  .st-tasdiqlandi { background: #fef3c7; color: #92400e; }
+  .st-yetkazildi { background: #dcfce7; color: #166534; }
+  .st-bekor { background: #fee2e2; color: #991b1b; }
+
+  /* Bottom Navigation */
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0; z-index: 100; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 11px; color: var(--muted); border: none; background: none; cursor: pointer; position: relative; flex: 1; }
+  .nav-item.active { color: var(--primary); font-weight: 600; }
+  .nav-icon { font-size: 20px; margin-bottom: 2px; }
+  .cart-badge { position: absolute; top: -2px; right: 22%; background: var(--danger); color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 10px; font-weight: bold; }
+
+  /* Modal / Detail */
+  .detail-img { width: 100%; max-height: 250px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; background: #e5e7eb; }
+  .row-between { display: flex; justify-content: space-between; align-items: center; }
+  .offline-banner { background: #fef3c7; color: #92400e; padding: 8px; text-align: center; font-size: 12px; font-weight: 600; display: none; }
+</style>
+</head>
+<body>
+
+<div id="offlineBanner" class="offline-banner">⚠️ Internet yo'q (Oflayn rejim)</div>
+
+<header>
+  <h1 id="headerTitle">Bozorcha</h1>
+  <div>
+    <span id="userRoleBadge" class="badge-role" style="display:none;"></span>
+    <button id="logoutBtn" class="btn btn-sm" style="background:rgba(0,0,0,0.2); color:#fff; display:none; margin-left:6px;" onclick="logout()">Chiqish</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 1. KIRISH / RO'YXATDAN O'TISH -->
+  <div id="screen-auth" class="screen active">
+    <div class="card" style="margin-top: 20px;">
+      <h2 style="margin-bottom: 6px;">Xush kelibsiz!</h2>
+      <p style="color:var(--muted); font-size:14px; margin-bottom: 16px;">Davom etish uchun ism va telefon raqamingizni kiriting.</p>
+      <div class="input-group">
+        <label>Ismingiz</label>
+        <input type="text" id="authName" placeholder="Masalan: Sardor">
+      </div>
+      <div class="input-group">
+        <label>Telefon raqamingiz</label>
+        <input type="tel" id="authPhone" placeholder="+998901234567">
+      </div>
+      <button class="btn btn-primary" onclick="loginUser()">Kirish</button>
+    </div>
+  </div>
+
+  <!-- XARIDOR 2: MAHSULOTLAR RO'YXATI -->
+  <div id="screen-catalog" class="screen">
+    <div class="input-group">
+      <input type="text" id="searchInput" placeholder="🔍 Mahsulot qidirish..." oninput="renderCatalog()">
+    </div>
+    <div id="catalogGrid" class="grid"></div>
+  </div>
+
+  <!-- XARIDOR 3: MAHSULOT TAFSILOTI -->
+  <div id="screen-detail" class="screen">
+    <button class="btn btn-outline btn-sm" style="margin-bottom: 10px;" onclick="switchTab('catalog')">← Orqaga</button>
+    <div class="card" id="detailContent"></div>
+  </div>
+
+  <!-- XARIDOR 4 & 5: SAVAT VA BUYURTMA BERISH -->
+  <div id="screen-cart" class="screen">
+    <h3 style="margin-bottom: 10px;">Savat</h3>
+    <div id="cartItems"></div>
+    <div id="checkoutBox" class="card" style="display:none;">
+      <div class="row-between" style="margin-bottom: 12px; font-size: 16px; font-weight: 700;">
+        <span>Jami summa:</span>
+        <span id="cartTotal">0 so'm</span>
+      </div>
+      <div class="input-group">
+        <label>Yetkazib berish manzili</label>
+        <textarea id="orderAddress" rows="2" placeholder="Shahar, ko'cha, uy raqami yoki mo'ljal..."></textarea>
+      </div>
+      <button class="btn btn-success" onclick="placeOrder()">Buyurtma berish</button>
+    </div>
+  </div>
+
+  <!-- XARIDOR 6: MENING BUYURTMALARIM -->
+  <div id="screen-myorders" class="screen">
+    <h3 style="margin-bottom: 10px;">Mening buyurtmalarim</h3>
+    <div id="myOrdersList"></div>
+  </div>
+
+  <!-- SOTUVCHI 1: MAHSULOTLARNI BOSHQARISH -->
+  <div id="screen-seller-products" class="screen">
+    <div class="row-between" style="margin-bottom: 12px;">
+      <h3>Mahsulotlar boshqaruvi</h3>
+      <button class="btn btn-primary btn-sm" onclick="openProductForm()">+ Yangi qo'shish</button>
+    </div>
+
+    <!-- Qo'shish / Tahrirlash formasi -->
+    <div id="productFormCard" class="card" style="display:none; border: 2px solid var(--primary);">
+      <h4 id="formTitle" style="margin-bottom: 10px;">Yangi mahsulot</h4>
+      <input type="hidden" id="editProdId">
+      <div class="input-group">
+        <label>Mahsulot nomi</label>
+        <input type="text" id="prodName" placeholder="Masalan: Olma (Qizil)">
+      </div>
+      <div class="input-group">
+        <label>Narxi (so'm)</label>
+        <input type="number" id="prodPrice" placeholder="15000">
+      </div>
+      <div class="input-group">
+        <label>Qoldig'i (soni / kg)</label>
+        <input type="number" id="prodStock" placeholder="50">
+      </div>
+      <div class="input-group">
+        <label>Rasm havolasi (URL) — ixtiyoriy</label>
+        <input type="url" id="prodImg" placeholder="https://...">
+      </div>
+      <div class="input-group">
+        <label>Tavsifi</label>
+        <textarea id="prodDesc" rows="2" placeholder="Mahsulot haqida qisqacha..."></textarea>
+      </div>
+      <div class="input-group">
+        <label>Holati</label>
+        <select id="prodActive">
+          <option value="true">Faol (Sotuvda ko'rinadi)</option>
+          <option value="false">Nofaol (Yashirilgan)</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-success" onclick="saveProduct()">Saqlash</button>
+        <button class="btn btn-outline" onclick="closeProductForm()">Bekor qilish</button>
+      </div>
+    </div>
+
+    <div id="sellerProductsList"></div>
+  </div>
+
+  <!-- SOTUVCHI 2: KELGAN BUYURTMALAR -->
+  <div id="screen-seller-orders" class="screen">
+    <h3 style="margin-bottom: 10px;">Kelgan buyurtmalar</h3>
+    <div id="sellerOrdersList"></div>
+  </div>
+
+  <!-- SOTUVCHI 3: DO'KONDAGI ODDIY SOTUV (OFFLINE KASSA) -->
+  <div id="screen-pos" class="screen">
+    <div class="card" style="background:#eff6ff; border-color:#bfdbfe;">
+      <h3 style="font-size:16px; color:#1e3a8a;">🏪 Do'kon kassasi (Oflayn ishlaydi)</h3>
+      <p style="font-size:12px; color:#1e40af; margin-top:4px;">Savdolar telefonda saqlanadi. Internet yonganda bazaga sinxronlanadi.</p>
+    </div>
+
+    <div class="card">
+      <div class="input-group">
