@@ -23,7 +23,7 @@ jobs:
       - name: Capacitor loyihasini yig'ish
         run: |
           mkdir -p www
-          cp index.html app.js www/
+          cp index.html www/
           npm install --legacy-peer-deps
           npx cap add android
           npx cap sync android
