@@ -1,0 +1,8 @@
+{
+  "appId": "uz.bozorcha.app",
+  "appName": "Bozorcha",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
