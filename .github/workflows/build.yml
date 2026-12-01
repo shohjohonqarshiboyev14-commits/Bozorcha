@@ -1,0 +1,44 @@
+name: Bozorcha APK
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Imzo kaliti yaratish
+        run: |
+          keytool -genkeypair -keystore release.keystore -storetype PKCS12 -alias bozorcha -keyalg RSA -keysize 2048 -validity 10000 -storepass bozorcha123 -keypass bozorcha123 -dname "CN=Bozorcha"
+      - name: Capacitor loyihasini yig'ish
+        run: |
+          mkdir -p www
+          cp index.html www/
+          npm install --legacy-peer-deps
+          npx cap add android
+          npx cap sync android
+      - name: APK qurish va imzolash
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+          cd ..
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/zipalign -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          $BT/apksigner sign --ks release.keystore --ks-pass pass:bozorcha123 --ks-key-alias bozorcha --out Bozorcha.apk aligned.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Bozorcha v${{ github.run_number }}
+          files: Bozorcha.apk
+          
