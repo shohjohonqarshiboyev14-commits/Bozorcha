@@ -3,6 +3,7 @@
   "appName": "Bozorcha",
   "webDir": "www",
   "server": {
-    "androidScheme": "https"
+    "androidScheme": "http",
+    "cleartext": true
   }
 }
