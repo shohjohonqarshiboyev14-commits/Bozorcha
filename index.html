@@ -10,7 +10,6 @@
     --primary-dark: #1d4ed8;
     --success: #16a34a;
     --danger: #dc2626;
-    --warning: #d97706;
     --bg: #f3f4f6;
     --card: #ffffff;
     --text: #111827;
@@ -19,60 +18,42 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { background: var(--bg); color: var(--text); padding-bottom: 75px; }
-  
-  /* Header */
   header { background: var(--primary); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
   header h1 { font-size: 18px; font-weight: 700; }
   .badge-role { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px; font-size: 12px; }
-
-  /* Containers & Screens */
   .container { padding: 14px; max-width: 600px; margin: 0 auto; }
   .screen { display: none; }
   .screen.active { display: block; }
-
-  /* Cards & Forms */
   .card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid var(--border); }
   .input-group { margin-bottom: 12px; }
   .input-group label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; font-weight: 500; }
   input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; outline: none; background: #fff; }
   input:focus, textarea:focus { border-color: var(--primary); }
-
-  /* Buttons */
-  .btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 11px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s; gap: 6px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 11px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; gap: 6px; }
   .btn-primary { background: var(--primary); color: #fff; }
-  .btn-primary:active { background: var(--primary-dark); }
   .btn-success { background: var(--success); color: #fff; }
-  .btn-danger { background: var(--danger); color: #fff; }
   .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
   .btn-sm { padding: 6px 10px; font-size: 13px; width: auto; }
   .btn:disabled { background: #9ca3af; cursor: not-allowed; }
-
-  /* Product Grid */
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .prod-card { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column; }
   .prod-img { width: 100%; height: 130px; object-fit: cover; background: #e5e7eb; }
   .prod-body { padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-  .prod-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; line-height: 1.3; }
+  .prod-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
   .prod-price { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
   .prod-stock { font-size: 12px; margin-bottom: 8px; }
   .in-stock { color: var(--success); font-weight: 500; }
   .out-stock { color: var(--danger); font-weight: 500; }
-
-  /* Status Badges */
   .status { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
   .st-yangi { background: #dbeafe; color: #1e40af; }
   .st-tasdiqlandi { background: #fef3c7; color: #92400e; }
   .st-yetkazildi { background: #dcfce7; color: #166534; }
   .st-bekor { background: #fee2e2; color: #991b1b; }
-
-  /* Bottom Navigation */
   nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0; z-index: 100; }
   .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 11px; color: var(--muted); border: none; background: none; cursor: pointer; position: relative; flex: 1; }
   .nav-item.active { color: var(--primary); font-weight: 600; }
   .nav-icon { font-size: 20px; margin-bottom: 2px; }
   .cart-badge { position: absolute; top: -2px; right: 22%; background: var(--danger); color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 10px; font-weight: bold; }
-
-  /* Modal / Detail */
   .detail-img { width: 100%; max-height: 250px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; background: #e5e7eb; }
   .row-between { display: flex; justify-content: space-between; align-items: center; }
   .offline-banner { background: #fef3c7; color: #92400e; padding: 8px; text-align: center; font-size: 12px; font-weight: 600; display: none; }
@@ -103,9 +84,10 @@
       </div>
       <div class="input-group">
         <label>Telefon raqamingiz</label>
-        <input type="tel" id="authPhone" placeholder="+998901234567">
+        <input type="tel" id="authPhone" placeholder="998901234567">
       </div>
-      <button class="btn btn-primary" onclick="loginUser()">Kirish</button>
+      <button id="loginBtn" class="btn btn-primary" onclick="loginUser()">Kirish</button>
+      <p id="authStatus" style="margin-top:10px; font-size:13px; color:var(--danger); text-align:center;"></p>
     </div>
   </div>
 
@@ -153,7 +135,6 @@
       <button class="btn btn-primary btn-sm" onclick="openProductForm()">+ Yangi qo'shish</button>
     </div>
 
-    <!-- Qo'shish / Tahrirlash formasi -->
     <div id="productFormCard" class="card" style="display:none; border: 2px solid var(--primary);">
       <h4 id="formTitle" style="margin-bottom: 10px;">Yangi mahsulot</h4>
       <input type="hidden" id="editProdId">
@@ -208,3 +189,11 @@
 
     <div class="card">
       <div class="input-group">
+        <label>Mahsulotni tanlang</label>
+        <select id="posProductSelect"></select>
+      </div>
+      <div class="input-group">
+        <label>Soni</label>
+        <input type="number" id="posQty" value="1" min="1">
+      </div>
+      
