@@ -27,6 +27,11 @@ jobs:
           npm install --legacy-peer-deps
           npx cap add android
           npx cap sync android
+      - name: Internet ruxsatini ochish
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET" \/>\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" \/>\n    <application/' $M
+          grep -n "INTERNET" $M
       - name: APK qurish va imzolash
         run: |
           cd android
